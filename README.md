@@ -1,10 +1,12 @@
-# Agent Flow
+# Welcome to my File Editor Agent project!
+
+## Agent Flow
 
 The agent is designed to utilize CRUD tools for file manipulations as requested by the user. It is first made to understand the contents of the file before suggesting any updates to the user in JSON format. 
 
 As it suggests new content, it is not allowed to execute any file overwrites before the user had confirmed the agent to do so. This adds a first layer of security for the agent to preserve the original file content before editing anything.
 
-# Challenges and Future Implementations
+## Challenges and Future Implementations
 
 In this project, I have identified a few challenges that would be remedied, added or enhanced in the future:
 
