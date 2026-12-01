@@ -1,4 +1,10 @@
 # Welcome to my File Editor Agent project!
+---
+This project was initiated out of attempts to hone my skills in programming with file manipulation in Python as well as using OpenAI's Large Language Model to suggest contents for the files. As the chatbot suggests contents, it would also execute CRUD operations on the files it is editing using custom-made tools by me!
+
+This project serves the LLM agent a safe sandboxed environment to manipulate files that are within this project folder only. The goal of this project is to allow the agent to read, write and delete files upon user's request. As it reads to understand the context of a file, it will suggest an edit in JSON format for the type of scripts it is reading, such as Python and IPYNB. Scripts and notebooks have their own formatting that the agent adheres to, as documented in the `tools.py` file. 
+
+Currently, the only supported types of files that the agent could edit are scripting files (Python, HTML, JSON, etc) and IPYNB notebooks. The project would expand to support documents like Word Doc and PowerPoint in the future.
 
 ## Agent Flow
 
