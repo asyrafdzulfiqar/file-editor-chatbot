@@ -7,4 +7,9 @@ __pycache__
 *.xml
 *.ipynb
 *.json
+*.html
+*.jpg
+*.png
+*.docx
+*.pdf
 .DS_Store
