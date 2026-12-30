@@ -108,17 +108,20 @@ def read_file(file_path: str, for_update: bool = False) -> str:
 
 # TODO: create an environment that the bot seees updated content before overwriting the file to assure itself of the JSON formatting
 # TODO: create a changelog that stores current version and all 
-def update_file(file_path: str, changes: list,) -> str:
+def update_file(file_path: str, changes: list, check_code: bool = True) -> str:
     """
     Edits file contents\n
     Call this function when user asks to udpate or edit a file\n
     Imperative that you read the target file content first before suggesting an edit!\n
+    `check_code` parameter is set to `True` for you to evaluate your JSON formatting\n
     NEVER run this function until the user verifies your formatting\n
-    Show the user your appropriate JSON formatting based on tpye of file you are editing first\n
+    Show the user your appropriate JSON formatting based on type of file you are editing first\n
+    When the user approves your changes, switch `check_code` to `False`\n
     
     Args:
-        changes: a series of key-value pair containing the keys as line numbers in integers and values as their line of contents in string, MUST be in JSON format (refer to **IMPORTANT FORMATTING NOTICE** documentation below)
-        file_path: file path to read file contents from
+        `changes`: a series of key-value pair containing the keys as line numbers in integers and values as their line of contents in string, MUST be in JSON format (refer to **IMPORTANT FORMATTING NOTICE** documentation below)
+        `file_path`: file path to read file contents from
+        `check_code`: a parameter to evaluate the output of code changes before fully committing the changes (defaults to `True`, only change to `False` when user approves your changes)
     
     ---
     
@@ -163,6 +166,7 @@ def update_file(file_path: str, changes: list,) -> str:
     # NEVER use `edit_line` to edit one line to insert multiple lines of code!!! Use `insert_line` instead
     # it is better to edit lines first before inserting. edit the current lines first, then insert new content at the last edited line if insertion is part of the edited line
     # always insert the newline character at the end of line you are editing
+    
     
     [
         {
@@ -209,10 +213,13 @@ def update_file(file_path: str, changes: list,) -> str:
         
         case _:
             folder = "scripts"
-            error, updated_content, len_updated_content = updateFile.update_script(original_content, changes)
+            error, updated_content, len_updated_content = updateFile.update_script(original_content, changes, check_code)
             
             if error:
                 return updated_content
+            
+            elif check_code:
+                return f"Code after change:\n\n```\n{updated_content}\n```\n\nCheck the code if it's okay. If not, refine your JSON formatting. If it's ready, ask the user if you are okay to proceed with editing."
                 
     path = parent / folder / p
     
@@ -276,11 +283,11 @@ tools_openai =  [
                 "type": "string",
                 "description": "a key-value pair containing the keys as line numbers in integers and values as their line of contents in string, MUST be in dictionary format"
             },
-            "required": ["changes", "file_path"],
+            "check_code": {
+                "type": "bool",
+                "description": "a parameter to evaluate the output of code changes before fully committing the changes (defaults to `True`, only change to `False` when user approves your changes)"
+            },
+            "required": ["changes", "file_path", "check_code"],
         }
     }
 ]
-
-# edit two_variable_histograms.ipynb file's last cell to change its contents to printing hello world
-
-# update hello.py to include object detection capabilities with rf-detr model

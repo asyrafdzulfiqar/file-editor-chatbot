@@ -130,6 +130,8 @@ class ReadFiles:
         pass
     
 
+
+
 class UpdateFiles:
 
     # TODO: refactor for readability and reduce code redundancy
@@ -314,9 +316,6 @@ class UpdateFiles:
             
             return operation_positions, insert_operation, delete_operation, edit_operation
 
-        lines_inserted = 0
-        len_original = len(original_content)
-        
         if len(operations) > 3:
             return "Error: max three operations are allowed! If there are duplicate operations, combine them into one!"
 
@@ -340,7 +339,9 @@ class UpdateFiles:
             error = 0
         
         # When operations positions are correct
-
+        lines_inserted = 0
+        len_original = len(original_content)
+        
         for operation in operations:
             
             if operation["operation"] == "edit_line":
@@ -373,7 +374,6 @@ class UpdateFiles:
                                 num = int(operations[-1]["lines"][position])
                                 
                                 if num > int(insert_line_num):
-                                    # print(f"{num} is more than {int(insert_line_num)}")
                                     operations[-1]["lines"][position] = num + added_lines
                             
                     else:
