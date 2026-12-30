@@ -5,6 +5,9 @@ from openai import BadRequestError
 import json
 import readline
 import pprint
+from dotenv import load_dotenv
+
+load_dotenv()
 
 client = OpenAI()
 
